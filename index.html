@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<title>Slate Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Slate · Liquid Glass + GSAP (latar hitam pekat) ===== */
+:root{color-scheme:dark;--ink:#f6f8ff;--mute:rgba(236,240,255,.68);
+--rim:inset 0 1.5px 1px -.5px rgba(255,255,255,.85),inset 1.5px 0 1px -1px rgba(255,255,255,.45),inset -1px -1px 1px -.5px rgba(255,255,255,.4),inset 0 -18px 26px -18px rgba(255,255,255,.16),inset 0 0 28px rgba(255,255,255,.07);
+--drop:0 22px 50px -18px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04),0 0 70px -24px rgba(255,255,255,.14);
+--surf:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 45%,rgba(255,255,255,.11)),rgba(18,20,44,.45);
+--ctl:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.07));
+--lqb:blur(14px) saturate(1.6) brightness(1.15)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;height:100dvh;overscroll-behavior:none}html{background:#000}
+body{font-family:Onest,system-ui,sans-serif;color:var(--ink);overflow:hidden;padding:env(safe-area-inset-top) 0 0;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(255,255,255,.28)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:9px}
+svg{width:1em;height:1em;display:block}
+h1,.brand,.hi,.pi b{font-family:Sora,Onest,sans-serif}
+button,textarea,input{font-family:Onest,sans-serif;color:var(--ink)}
+button{color:inherit}
+:focus-visible{outline:2px solid rgba(255,255,255,.9);outline-offset:2px}
+::placeholder{color:rgba(236,240,255,.5)}
+
+/* latar statis: gradasi warna + pola halus agar pembiasan kaca terlihat */
+/* latar: hitam pekat polos */
+.bg{position:fixed;inset:0;z-index:-1;background:#000}
+
+/* ===== permukaan kaca besar ===== */
+#nav,.cbox,#toast,.m{background:var(--surf);box-shadow:var(--rim),var(--drop)}
+/* ringan: blur/pembiasan hanya di panel besar; pesan & tombol kecil tanpa backdrop-filter */
+#nav,.cbox,#toast{-webkit-backdrop-filter:var(--lqf,) var(--lqb);backdrop-filter:var(--lqf,) var(--lqb)}
+/* kilau: cahaya mengikuti pointer (--px/--py/--hv) + sapuan berkala (--sh), semua digerakkan GSAP */
+#nav::after,.cbox::after,.pbox::after,.m::after,#exs .chip::after,#hbtn::after,#clr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(158deg,rgba(255,255,255,.17),rgba(255,255,255,0) 36%),radial-gradient(190px circle at var(--px,50%) var(--py,0%),rgba(255,255,255,calc(var(--hv,0)*.34)),rgba(255,255,255,0) 70%),linear-gradient(105deg,rgba(255,255,255,0) calc(var(--sh,-40%) - 15%),rgba(255,255,255,.36) var(--sh,-40%),rgba(255,255,255,0) calc(var(--sh,-40%) + 15%))}
+/* tepi spekular statis */
+#nav::before,.cbox::before,.m::before,#hbtn::before,#clr::before,#exs .chip::before,#toast::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(255,255,255,.08) 30%,rgba(255,255,255,.04) 62%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#nav,.cbox,.m,#hbtn,#clr,#exs .chip{position:relative}
+/* ===== kontrol kecil ===== */
+.chip,.ic,.mode,.srch,.prof,#nc2,#hbtn,#clr{background:var(--ctl);border:0;box-shadow:var(--rim)}
+#hbtn,#clr{box-shadow:var(--rim),var(--drop)}
+.chip:hover,.ic:hover,.mode:hover,.prof:hover,#hbtn:hover,#clr:hover{background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.12))}
+.chip:active,.ic:active,.mode:active{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}
+
+
+.btn{font:600 13px Onest,sans-serif;border:0;border-radius:999px;padding:10px 16px;cursor:pointer;color:#fff;display:inline-flex;align-items:center;gap:8px;background:var(--ctl);box-shadow:var(--rim)}
+
+body{overflow:auto;height:auto;min-height:100dvh}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px;display:flex;flex-direction:column;gap:14px}
+.cbox{padding:20px}.cbox h2{font:600 17px Sora,sans-serif;margin-bottom:4px}.cbox p.s{font-size:13px;color:var(--mute);margin-bottom:14px;line-height:1.6}
+.top{display:flex;align-items:center;gap:12px;padding:4px 4px 0}.top .logo{width:54px;height:54px}.top b{font:800 19px Sora,sans-serif;letter-spacing:-.04em;flex:1}
+.top small{display:block;font:500 12px Onest;color:var(--mute);letter-spacing:0}
+.f{display:block;width:100%;border:0;outline:0;border-radius:16px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.2);padding:13px 16px;font-size:15px;margin-bottom:10px;resize:vertical}
+.f:focus{background:rgba(255,255,255,.16)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
+.chip.on{background:rgba(255,255,255,.94);color:#12143a;font-weight:600}
+.btn.p{background:rgba(255,255,255,.94);color:#12143a;box-shadow:inset 0 1px 0 #fff,0 8px 22px -8px rgba(255,255,255,.55)}
+.btn:disabled{opacity:.5;cursor:default}
+#login{min-height:100dvh;display:grid;place-items:center;padding:16px}#login .cbox{width:min(400px,100%);text-align:center}
+#login .logo{width:110px;height:110px;margin:0 auto 10px}.err{color:#ffb4ad;font-size:13px;min-height:20px;margin-bottom:8px}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}.st i{width:9px;height:9px;border-radius:50%;background:#6ee7a0;box-shadow:0 0 10px #6ee7a0}.st.w i{background:#ffd166;box-shadow:0 0 10px #ffd166}.st.b i{background:#ff7a70;box-shadow:0 0 10px #ff7a70}
+.li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);margin-bottom:8px}.li div{flex:1;min-width:0}.li b{display:block;font-size:14px}.li span{display:block;font-size:13px;color:var(--mute);line-height:1.5;word-break:break-word;white-space:pre-wrap}.li small{font-size:11px;color:var(--mute)}
+.li button{border:0;background:rgba(255,255,255,.14);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:14px}
+[hidden]{display:none!important}
+</style></head><body><div class="bg"></div>
+<section id="login"><div class="cbox"><div class="logo"><img src="assets/icon.png" alt=""></div>
+<h2>Slate Admin</h2><p class="s">Masuk untuk mengontrol aplikasi Slate</p>
+<input class="f" id="u" placeholder="Username" autocomplete="username" autocapitalize="none">
+<input class="f" id="p" type="password" placeholder="Password" autocomplete="current-password">
+<div class="err" id="err"></div><button class="btn p" id="lg" style="width:100%;justify-content:center">Masuk</button></div></section>
+<main class="wrap" id="dash" hidden>
+<div class="top"><div class="logo"><img src="assets/icon-192.png" alt=""></div><b>Slate Admin<small id="stt"></small></b><button class="btn" id="out">Keluar</button></div>
+<div class="cbox"><h2>Kirim pemberitahuan</h2><p class="s">Muncul sebagai kartu kaca di aplikasi Slate pengguna (sekali per perangkat).</p>
+<input class="f" id="nt" maxlength="80" placeholder="Judul"><textarea class="f" id="nb" rows="3" maxlength="500" placeholder="Isi pesan"></textarea>
+<div class="row" id="kd"><button class="chip on" data-k="info">Info</button><button class="chip" data-k="ok">Kabar baik</button><button class="chip" data-k="warn">Peringatan</button></div>
+<button class="btn p" id="snd">Kirim pemberitahuan</button></div>
+<div class="cbox"><h2>Maintenance</h2><p class="s">"Akan maintenance" menampilkan banner. "Sedang maintenance" menutup aplikasi dan menolak chat sampai dimatikan.</p>
+<div class="row" id="md"><button class="chip on" data-m="off">Normal</button><button class="chip" data-m="soon">Akan maintenance</button><button class="chip" data-m="on">Sedang maintenance</button></div>
+<textarea class="f" id="mm" rows="2" maxlength="300" placeholder="Pesan (opsional), mis. Perbaikan server, kembali sekitar 30 menit"></textarea>
+<input class="f" id="ma" type="datetime-local"><button class="btn p" id="sm">Terapkan</button></div>
+<div class="cbox"><h2>Riwayat pemberitahuan</h2><div id="hl"><p class="s">Memuat…</p></div></div></main>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s);let T=sessionStorage.t||'',K='info',M='off';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)};
+async function api(b){const r=await fetch('/api/admin',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+T},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));
+ if(r.status===401&&b.a!=='login'){show(0)}if(!r.ok)throw new Error(j.error||'Gagal ('+r.status+')');return j}
+function show(on){$('#login').hidden=on;$('#dash').hidden=!on;if(!on){T='';sessionStorage.removeItem('t')}}
+function pick(box,attr,v){document.querySelectorAll(box+' .chip').forEach(c=>c.classList.toggle('on',c.dataset[attr]===v))}
+$('#kd').onclick=e=>{const c=e.target.closest('.chip');if(c){K=c.dataset.k;pick('#kd','k',K)}};
+$('#md').onclick=e=>{const c=e.target.closest('.chip');if(c){M=c.dataset.m;pick('#md','m',M)}};
+const fmt=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(s){const m=s.maint||{};M=m.mode||'off';pick('#md','m',M);$('#mm').value=m.msg||'';
+ const x=$('#stt');x.className='st '+(M==='on'?'b':M==='soon'?'w':'');x.innerHTML='<i></i>'+(M==='on'?'Sedang maintenance':M==='soon'?'Akan maintenance':'Aplikasi normal');
+ $('#hl').innerHTML=s.notices.length?s.notices.map(n=>`<div class="li"><div><b>${esc(n.title||'(tanpa judul)')}</b><span>${esc(n.body)}</span><small>${fmt(n.ts)}</small></div><button data-d="${n.id}" aria-label="Hapus">✕</button></div>`).join(''):'<p class="s">Belum ada pemberitahuan.</p>'}
+$('#hl').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;try{render(await api({a:'del',id:b.dataset.d}));toast('Dihapus')}catch(x){toast(x.message)}};
+$('#snd').onclick=async()=>{const b=$('#snd');b.disabled=1;try{render(await api({a:'notice',title:$('#nt').value,body:$('#nb').value,kind:K}));$('#nt').value=$('#nb').value='';toast('Pemberitahuan terkirim')}catch(x){toast(x.message)}b.disabled=0};
+$('#sm').onclick=async()=>{const b=$('#sm');b.disabled=1;const at=$('#ma').value?new Date($('#ma').value).getTime():0;try{render(await api({a:'maint',mode:M,msg:$('#mm').value,at}));toast('Mode maintenance diperbarui')}catch(x){toast(x.message)}b.disabled=0};
+async function login(){$('#err').textContent='';const b=$('#lg');b.disabled=1;try{const j=await api({a:'login',u:$('#u').value.trim(),p:$('#p').value});T=j.token;sessionStorage.t=T;$('#p').value='';show(1);render(await api({a:'state'}))}catch(x){$('#err').textContent=x.message}b.disabled=0}
+$('#lg').onclick=login;$('#p').onkeydown=e=>{if(e.key==='Enter')login()};
+$('#out').onclick=()=>show(0);
+if(T)api({a:'state'}).then(s=>{show(1);render(s)}).catch(()=>show(0));
+</script></body></html>
