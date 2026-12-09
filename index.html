@@ -48,7 +48,7 @@ button{color:inherit}
 
 body{overflow:auto;height:auto;min-height:100dvh}
 .wrap{max-width:860px;margin:0 auto;padding:18px 14px 40px;display:flex;flex-direction:column;gap:14px}
-.cbox{padding:20px}.cbox h2{font:600 17px Sora,sans-serif;margin-bottom:4px}.cbox p.s{font-size:13px;color:var(--mute);margin-bottom:14px;line-height:1.6}
+.cbox{padding:20px}.cbox h2{font:600 17px Sora,sans-serif;margin-bottom:14px}.cbox p.s{font-size:13px;color:var(--mute);margin-bottom:14px;line-height:1.6}
 .top{display:flex;align-items:center;gap:12px;padding:4px 4px 0}.top .logo{width:54px;height:54px}.top b{font:800 19px Sora,sans-serif;letter-spacing:-.04em;flex:1}
 .top small{display:block;font:500 12px Onest;color:var(--mute);letter-spacing:0}
 .f{display:block;width:100%;border:0;outline:0;border-radius:16px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 1px rgba(255,255,255,.2);padding:13px 16px;font-size:15px;margin-bottom:10px;resize:vertical}
@@ -73,14 +73,14 @@ body{overflow:auto;height:auto;min-height:100dvh}
 <input class="f" id="p" type="password" placeholder="Password" autocomplete="current-password">
 <div class="err" id="err"></div><button class="btn p" id="lg" style="width:100%;justify-content:center">Masuk</button></div></section>
 <main class="wrap" id="dash" hidden>
-<div class="top"><div class="logo"><img src="assets/icon-192.png" alt=""></div><b>Slate Admin<small id="stt"></small></b><button class="btn" id="out">Keluar</button></div>
-<div class="cbox"><h2>Kirim pemberitahuan</h2><p class="s">Muncul sebagai kartu kaca di aplikasi Slate pengguna (sekali per perangkat).</p>
+<div class="top"><div class="logo"><img src="assets/icon-192.png" alt=""></div><b>Slate Admin</b><button class="btn" id="out">Keluar</button></div>
+<div class="cbox"><h2>Kirim pemberitahuan</h2>
 <input class="f" id="nt" maxlength="80" placeholder="Judul"><textarea class="f" id="nb" rows="3" maxlength="500" placeholder="Isi pesan"></textarea>
 <div class="row" id="kd"><button class="chip on" data-k="info">Info</button><button class="chip" data-k="ok">Kabar baik</button><button class="chip" data-k="warn">Peringatan</button></div>
 <button class="btn p" id="snd">Kirim pemberitahuan</button></div>
-<div class="cbox"><h2>Maintenance</h2><p class="s">"Akan maintenance" menampilkan banner. "Sedang maintenance" menutup aplikasi dan menolak chat sampai dimatikan.</p>
+<div class="cbox"><h2>Maintenance</h2>
 <div class="row" id="md"><button class="chip on" data-m="off">Normal</button><button class="chip" data-m="soon">Akan maintenance</button><button class="chip" data-m="on">Sedang maintenance</button></div>
-<textarea class="f" id="mm" rows="2" maxlength="300" placeholder="Pesan (opsional), mis. Perbaikan server, kembali sekitar 30 menit"></textarea>
+<textarea class="f" id="mm" rows="2" maxlength="300" placeholder="Pesan (opsional)"></textarea>
 <input class="f" id="ma" type="datetime-local"><button class="btn p" id="sm">Terapkan</button></div>
 <div class="cbox"><h2>Riwayat pemberitahuan</h2><div id="hl"><p class="s">Memuat…</p></div></div></main>
 <div id="toast"></div>
@@ -96,7 +96,6 @@ $('#md').onclick=e=>{const c=e.target.closest('.chip');if(c){M=c.dataset.m;pick(
 const fmt=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function render(s){const m=s.maint||{};M=m.mode||'off';pick('#md','m',M);$('#mm').value=m.msg||'';
- const x=$('#stt');x.className='st '+(M==='on'?'b':M==='soon'?'w':'');x.innerHTML='<i></i>'+(M==='on'?'Sedang maintenance':M==='soon'?'Akan maintenance':'Aplikasi normal');
  $('#hl').innerHTML=s.notices.length?s.notices.map(n=>`<div class="li"><div><b>${esc(n.title||'(tanpa judul)')}</b><span>${esc(n.body)}</span><small>${fmt(n.ts)}</small></div><button data-d="${n.id}" aria-label="Hapus">✕</button></div>`).join(''):'<p class="s">Belum ada pemberitahuan.</p>'}
 $('#hl').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;try{render(await api({a:'del',id:b.dataset.d}));toast('Dihapus')}catch(x){toast(x.message)}};
 $('#snd').onclick=async()=>{const b=$('#snd');b.disabled=1;try{render(await api({a:'notice',title:$('#nt').value,body:$('#nb').value,kind:K}));$('#nt').value=$('#nb').value='';toast('Pemberitahuan terkirim')}catch(x){toast(x.message)}b.disabled=0};
