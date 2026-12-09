@@ -1,7 +1,7 @@
 const crypto = require('crypto'), st = require('../lib/store');
 const USER = process.env.ADMIN_USER || 'bintang';
 const PH = process.env.ADMIN_PASS_SHA256 || '93e5fc591a86047853c561b083b7dd79d9da25b7c58150cc82ec6ec3e5ce18bf'; // SHA-256 kata sandi, bukan teks asli
-const SEC = process.env.SESSION_SECRET || PH + (process.env.UPSTASH_REDIS_REST_TOKEN || '');
+const SEC = process.env.SESSION_SECRET || PH + (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '');
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const sign = d => crypto.createHmac('sha256', SEC).update(d).digest('hex');
 const eq = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && crypto.timingSafeEqual(x, y); };
@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
     const e = String(Date.now() + 12 * 3600e3); return res.json({ token: e + '.' + sign(e) });
   }
   if (!authed(req)) return res.status(401).json({ error: 'Sesi berakhir, silakan masuk lagi' });
-  if (!st.ok) return res.status(500).json({ error: 'UPSTASH_REDIS_REST_URL / TOKEN belum diatur di Vercel' });
+  if (!st.ok) return res.status(500).json({ error: 'UPSTASH_REDIS_REST_URL dan UPSTASH_REDIS_REST_TOKEN (atau KV_REST_API_URL/KV_REST_API_TOKEN) belum diatur di Vercel' });
   const s = await st.get();
   if (b.a === 'notice') {
     const title = cut(b.title, 80), body = cut(b.body, 500);
