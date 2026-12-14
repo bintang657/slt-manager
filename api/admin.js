@@ -19,7 +19,24 @@ module.exports = async (req, res) => {
   if (!authed(req)) return res.status(401).json({ error: 'Sesi berakhir, silakan masuk lagi' });
   if (b.a === 'health') {
     const connected = await st.ping();
-    return res.json({ health: { storage: connected ? 'connected' : 'disconnected', checkedAt: Date.now(), features: { notices: true, maintenance: true, deviceCommands: false, deviceHeartbeat: false } } });
+    return res.json({ health: { storage: connected ? 'connected' : 'disconnected', checkedAt: Date.now(), features: { notices: true, maintenance: true, deviceCommands: false, deviceHeartbeat: false, websiteHeartbeat: true } } });
+  }
+  if (b.a === 'telemetry') {
+    if (!st.ok) return res.status(503).json({ error: 'Penyimpanan belum terhubung' });
+    const U = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+    const T = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+    const read = async args => {
+      const r = await fetch(U, { method: 'POST', headers: { Authorization: 'Bearer ' + T, 'Content-Type': 'application/json' }, body: JSON.stringify(args), signal: AbortSignal.timeout(4000) });
+      const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || 'Storage error'); return j.result;
+    };
+    try {
+      const now = Date.now();
+      const [visits, online] = await Promise.all([
+        read(['GET', 'slate:telemetry:visits']),
+        read(['ZCOUNT', 'slate:telemetry:online', now - 90000, '+inf'])
+      ]);
+      return res.json({ telemetry: { visits: Number(visits) || 0, online: Number(online) || 0, checkedAt: now, windowSeconds: 90 } });
+    } catch { return res.status(503).json({ error: 'Data aktivitas belum tersedia' }); }
   }
   if (!st.ok) return res.status(500).json({ error: 'UPSTASH_REDIS_REST_URL dan UPSTASH_REDIS_REST_TOKEN (atau KV_REST_API_URL/KV_REST_API_TOKEN) belum diatur di Vercel' });
   const s = await st.get();
