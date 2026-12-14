@@ -17,6 +17,10 @@ module.exports = async (req, res) => {
     const e = String(Date.now() + 12 * 3600e3); return res.json({ token: e + '.' + sign(e) });
   }
   if (!authed(req)) return res.status(401).json({ error: 'Sesi berakhir, silakan masuk lagi' });
+  if (b.a === 'health') {
+    const connected = await st.ping();
+    return res.json({ health: { storage: connected ? 'connected' : 'disconnected', checkedAt: Date.now(), features: { notices: true, maintenance: true, deviceCommands: false, deviceHeartbeat: false } } });
+  }
   if (!st.ok) return res.status(500).json({ error: 'UPSTASH_REDIS_REST_URL dan UPSTASH_REDIS_REST_TOKEN (atau KV_REST_API_URL/KV_REST_API_TOKEN) belum diatur di Vercel' });
   const s = await st.get();
   if (b.a === 'notice') {
