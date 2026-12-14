@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="assets/icon-192.png">
-<title>Slate Admin</title>
+<title>Slate Manager · APK Control</title>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===== Slate · Liquid Glass + GSAP (latar hitam pekat) ===== */
@@ -66,6 +66,16 @@ body{overflow:auto;height:auto;min-height:100dvh}
 .cbox{border-radius:28px}.chip{flex:none;padding:8px 15px;border-radius:999px;font:500 13px Onest,sans-serif;color:var(--ink);cursor:pointer}
 .cbox textarea.f{min-height:76px}.top .btn{padding:9px 16px}
 [hidden]{display:none!important}
+</style><style id="slate-manager-liquid-motion">
+/* Ambient liquid-glass atmosphere, tuned for the APK control dashboard */
+.bg{overflow:hidden;isolation:isolate}
+.bg::before,.bg::after{content:"";position:absolute;inset:-24%;pointer-events:none;border-radius:50%;filter:blur(58px);opacity:.22;will-change:transform}
+.bg::before{background:radial-gradient(ellipse at 24% 28%,rgba(115,151,190,.22),transparent 42%),radial-gradient(ellipse at 76% 68%,rgba(195,210,228,.13),transparent 38%);animation:manager-liquid-drift 28s ease-in-out infinite alternate}
+.bg::after{inset:-34%;opacity:.13;background:radial-gradient(ellipse at 56% 38%,rgba(255,255,255,.16),transparent 36%),radial-gradient(ellipse at 34% 80%,rgba(110,142,174,.15),transparent 40%);animation:manager-liquid-drift 36s ease-in-out infinite alternate-reverse}
+@keyframes manager-liquid-drift{0%{transform:translate3d(-2%,1%,0) scale(.96) rotate(0deg)}50%{transform:translate3d(2%,-1%,0) scale(1.04) rotate(8deg)}100%{transform:translate3d(-1%,-2%,0) scale(1) rotate(-6deg)}}
+.brand-copy{min-width:0;flex:1}.brand-copy b{display:block}.brand-copy small{display:block;margin-top:4px;font:500 11px Onest,sans-serif;color:var(--mute);letter-spacing:0}
+@media(max-width:520px){.brand-copy small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.bg::before,.bg::after{animation:none!important}}
 </style></head><body><div class="bg"></div>
 <section id="login"><div class="cbox"><div class="logo"><img src="assets/icon.png" alt=""></div>
 <h2>Slate Admin</h2><p class="s">Masuk untuk mengontrol aplikasi Slate</p>
@@ -73,7 +83,7 @@ body{overflow:auto;height:auto;min-height:100dvh}
 <input class="f" id="p" type="password" placeholder="Password" autocomplete="current-password">
 <div class="err" id="err"></div><button class="btn p" id="lg" style="width:100%;justify-content:center">Masuk</button></div></section>
 <main class="wrap" id="dash" hidden>
-<div class="top"><div class="logo"><img src="assets/icon-192.png" alt=""></div><b>Slate Admin</b><button class="btn" id="out">Keluar</button></div>
+<div class="top"><div class="logo"><img src="assets/icon-192.png" alt=""></div><div class="brand-copy"><b>Slate Manager</b><small>APK Control Center · Pengelolaan aplikasi Slate</small></div><button class="btn" id="out">Keluar</button></div>
 <div class="cbox"><h2>Kirim pemberitahuan</h2>
 <input class="f" id="nt" maxlength="80" placeholder="Judul"><textarea class="f" id="nb" rows="3" maxlength="500" placeholder="Isi pesan"></textarea>
 <div class="row" id="kd"><button class="chip on" data-k="info">Info</button><button class="chip" data-k="ok">Kabar baik</button><button class="chip" data-k="warn">Peringatan</button></div>
