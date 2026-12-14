@@ -76,16 +76,46 @@ body{overflow:auto;height:auto;min-height:100dvh}
 .brand-copy{min-width:0;flex:1}.brand-copy b{display:block}.brand-copy small{display:block;margin-top:4px;font:500 11px Onest,sans-serif;color:var(--mute);letter-spacing:0}
 @media(max-width:520px){.brand-copy small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.bg::before,.bg::after{animation:none!important}}
-.health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.health-item{min-width:0;padding:13px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.07)}.health-item small{display:block;color:var(--mute);font-size:11px;margin-bottom:6px}.health-item b{font-size:13px;font-weight:600}.health-note{margin-top:12px!important;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}@media(max-width:520px){.health-grid{grid-template-columns:1fr}}</style></head><body><div class="bg"></div>
+.health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.health-item{min-width:0;padding:13px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.07)}.health-item small{display:block;color:var(--mute);font-size:11px;margin-bottom:6px}.health-item b{font-size:13px;font-weight:600}.health-note{margin-top:12px!important;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}@media(max-width:520px){.health-grid{grid-template-columns:1fr}}</style><style id="manager-editorial-refresh">
+:root{--manager-line:rgba(255,255,255,.14)}
+.bg{background:radial-gradient(ellipse at 12% 0%,rgba(102,133,165,.16),transparent 38%),radial-gradient(ellipse at 92% 80%,rgba(205,215,228,.08),transparent 34%),#050608}
+.wrap{max-width:1240px;padding:28px 24px 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.top{grid-column:1/-1;padding:8px 4px 18px;gap:16px}
+.top .logo{width:58px;height:58px;padding:9px;border:1px solid var(--manager-line);border-radius:19px;background:rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.brand-copy b{font:700 clamp(22px,3vw,30px) Sora,sans-serif;letter-spacing:-.055em}
+.brand-copy small{font-size:12px;letter-spacing:.015em}
+.top #out{border:1px solid var(--manager-line);padding:10px 17px}
+.wrap>.cbox{min-width:0;padding:22px;border:1px solid var(--manager-line);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.115),rgba(255,255,255,.025) 58%),rgba(16,18,22,.66);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 18px 48px rgba(0,0,0,.24);transition:transform .22s ease,border-color .22s ease,background .22s ease}
+.wrap>.cbox:hover{border-color:rgba(255,255,255,.24);transform:translateY(-2px)}
+.wrap>.cbox h2{font:650 17px Sora,sans-serif;letter-spacing:-.035em;margin-bottom:16px}
+.cbox p.s{font-size:13px;line-height:1.7;color:rgba(235,239,246,.65)}
+.health-grid{gap:10px}
+.health-item{border:1px solid rgba(255,255,255,.105);border-radius:17px;padding:15px;background:rgba(255,255,255,.045)}
+.health-item small{font-size:11px;letter-spacing:.035em;text-transform:uppercase;color:rgba(236,240,248,.53);line-height:1.5}
+.health-item b{font-size:14px;line-height:1.5}
+.health-note{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035)!important;border-radius:15px}
+.f{border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.2);border-radius:14px;padding:14px 15px;transition:border-color .2s ease,background .2s ease}
+.f:focus{border-color:rgba(255,255,255,.38);background:rgba(255,255,255,.075)}
+.chip{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);padding:9px 15px}
+.btn{border:1px solid rgba(255,255,255,.12);padding:11px 17px}
+.btn.p{border:0}
+.li{border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.045);border-radius:15px;padding:13px 14px}
+#login .cbox{border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.035)),rgba(17,19,23,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 28px 90px rgba(0,0,0,.5);padding:30px}
+#login h2{font:700 23px Sora,sans-serif;letter-spacing:-.05em}
+#login p.s{margin:8px 0 20px}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);padding:18px 13px 34px;gap:12px}.top{padding:5px 3px 12px}.wrap>.cbox{padding:18px;border-radius:21px}.wrap>.cbox:hover{transform:none}.top .logo{width:48px;height:48px;border-radius:16px}.brand-copy b{font-size:21px}.brand-copy small{font-size:10px}.top #out{padding:9px 12px;font-size:12px}.health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.health-grid{grid-template-columns:1fr}.top{gap:10px}.brand-copy small{max-width:190px;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){.wrap>.cbox,.f{transition:none!important}}
+</style></head><body><div class="bg"></div>
 <section id="login"><div class="cbox"><div class="logo"><img src="assets/icon.png" alt=""></div>
-<h2>Slate Admin</h2><p class="s">Masuk untuk mengontrol aplikasi Slate</p>
+<h2>Slate Admin</h2><p class="s">Kelola layanan Slate dari satu tempat.</p>
 <input class="f" id="u" placeholder="Username" autocomplete="username" autocapitalize="none">
 <input class="f" id="p" type="password" placeholder="Password" autocomplete="current-password">
 <div class="err" id="err"></div><button class="btn p" id="lg" style="width:100%;justify-content:center">Masuk</button></div></section>
 <main class="wrap" id="dash" hidden>
-<div class="top"><div class="logo"><img src="assets/icon-192.png" alt=""></div><div class="brand-copy"><b>Slate Manager</b><small>Web App Control Center · Monitoring website Slate</small></div><button class="btn" id="out">Keluar</button></div>
-<div class="cbox"><h2>Status integrasi</h2><div class="health-grid"><div class="health-item"><small>Penyimpanan bersama</small><b id="health-storage" aria-live="polite">Memeriksa…</b></div><div class="health-item"><small>Notifikasi & maintenance</small><b id="health-controls">Terhubung ke API Manager</b></div><div class="health-item"><small>Kontrol perangkat langsung</small><b id="health-device">Belum terintegrasi</b></div><div class="health-item"><small>Heartbeat website</small><b id="health-heartbeat">Belum tersedia</b></div></div><p class="s health-note">Panel ini saat ini mengelola pemberitahuan dan mode maintenance. Karena SLT diakses melalui link, panel memantau sesi website. Kontrol perangkat pengguna secara langsung tidak tersedia melalui browser.</p></div>
-<div class="cbox"><h2>Aktivitas website</h2><div class="health-grid"><div class="health-item"><small>Total kunjungan sesi</small><b id="telemetry-visits" aria-live="polite">Memuat…</b></div><div class="health-item"><small>Sesi aktif (90 detik)</small><b id="telemetry-online" aria-live="polite">Memuat…</b></div></div><p class="s health-note" id="telemetry-updated">Statistik anonim dari heartbeat website SLT.</p></div>
+<div class="top"><div class="logo"><img src="assets/icon-192.png" alt=""></div><div class="brand-copy"><b>Slate Manager</b><small>Pusat kendali Slate · Status, provider, dan aktivitas</small></div><button class="btn" id="out">Keluar</button></div>
+<div class="cbox"><h2>Status integrasi</h2><div class="health-grid"><div class="health-item"><small>Penyimpanan bersama</small><b id="health-storage" aria-live="polite">Memeriksa…</b></div><div class="health-item"><small>Notifikasi & maintenance</small><b id="health-controls">Terhubung ke API Manager</b></div><div class="health-item"><small>Kontrol perangkat langsung</small><b id="health-device">Belum terintegrasi</b></div><div class="health-item"><small>Heartbeat website</small><b id="health-heartbeat">Belum tersedia</b></div></div><p class="s health-note">Kelola layanan berbasis web, pantau aktivitas, dan atur provider AI. Kontrol perangkat langsung tidak tersedia melalui browser.</p></div>
+<div class="cbox"><h2>Aktivitas website</h2><div class="health-grid"><div class="health-item"><small>Total kunjungan sesi</small><b id="telemetry-visits" aria-live="polite">Memuat…</b></div><div class="health-item"><small>Sesi aktif (90 detik)</small><b id="telemetry-online" aria-live="polite">Memuat…</b></div></div><p class="s health-note" id="telemetry-updated">Ringkasan aktivitas anonim dari website SLT.</p></div>
 <div class="cbox"><h2>Provider AI</h2><p class="s">Gemini adalah provider utama. Groq menjadi cadangan otomatis saat Gemini mencapai limit. Status berlaku untuk permintaan baru tanpa redeploy.</p>
 <div class="health-grid">
 <div class="health-item"><small>Gemini · Provider utama</small><b id="provider-gemini-status">Memuat…</b><div class="row" style="margin:10px 0 0"><button class="chip on" id="provider-gemini" aria-pressed="true">Gemini · ON</button></div></div>
@@ -119,7 +149,7 @@ $('#snd').onclick=async()=>{const b=$('#snd');b.disabled=1;try{render(await api(
 $('#sm').onclick=async()=>{const b=$('#sm');b.disabled=1;const at=$('#ma').value?new Date($('#ma').value).getTime():0;try{render(await api({a:'maint',mode:M,msg:$('#mm').value,at}));toast('Mode maintenance diperbarui')}catch(x){toast(x.message)}b.disabled=0};
 async function login(){$('#err').textContent='';const b=$('#lg');b.disabled=1;try{const j=await api({a:'login',u:$('#u').value.trim(),p:$('#p').value});T=j.token;sessionStorage.t=T;$('#p').value='';show(1);render(await api({a:'state'}));loadHealth();loadProviders()}catch(x){$('#err').textContent=x.message}b.disabled=0}
 let P={gemini:true,groq:true};
-function renderProviders(j){P=j.providers||P;['gemini','groq'].forEach(k=>{const on=P[k]!==false,btn=$('#provider-'+k),status=$('#provider-'+k+'-status');btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=(k==='gemini'?'Gemini':'Groq')+' · '+(on?'ON':'OFF');status.textContent=(on?'Aktif':'Nonaktif')+(k==='gemini'?' · Provider utama':' · Provider cadangan');status.style.color=on?'#9de8bd':'#ffd166';});$('#provider-updated').textContent='Status tersimpan · '+new Date(j.updatedAt||Date.now()).toLocaleTimeString('id-ID');}
+function renderProviders(j){P=j.providers||P;['gemini','groq'].forEach(k=>{const on=P[k]!==false,btn=$('#provider-'+k),status=$('#provider-'+k+'-status');btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=(k==='gemini'?'Gemini':'Groq')+' · '+(on?'ON':'OFF');status.textContent=(on?'Aktif':'Nonaktif')+(k==='gemini'?' · Provider utama':' · Provider cadangan');status.style.color=on?'#9de8bd':'#ffd166';});$('#provider-updated').textContent='Status diperbarui · '+new Date(j.updatedAt||Date.now()).toLocaleTimeString('id-ID');}
 async function loadProviders(){try{renderProviders(await api({a:'providers'}));}catch(e){$('#provider-updated').textContent=e.message;}}
 async function toggleProvider(k){const next={gemini:P.gemini!==false,groq:P.groq!==false};next[k]=!next[k];if(!next.gemini&&!next.groq){toast('Minimal satu provider harus aktif.');return;}const btn=$('#provider-'+k);btn.disabled=true;try{renderProviders(await api({a:'providers',...next}));toast((k==='gemini'?'Gemini':'Groq')+(next[k]?' diaktifkan':' dinonaktifkan'));}catch(e){toast(e.message);}btn.disabled=false;}
 $('#provider-gemini').onclick=()=>toggleProvider('gemini');$('#provider-groq').onclick=()=>toggleProvider('groq');
