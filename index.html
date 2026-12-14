@@ -119,7 +119,7 @@ $('#snd').onclick=async()=>{const b=$('#snd');b.disabled=1;try{render(await api(
 $('#sm').onclick=async()=>{const b=$('#sm');b.disabled=1;const at=$('#ma').value?new Date($('#ma').value).getTime():0;try{render(await api({a:'maint',mode:M,msg:$('#mm').value,at}));toast('Mode maintenance diperbarui')}catch(x){toast(x.message)}b.disabled=0};
 async function login(){$('#err').textContent='';const b=$('#lg');b.disabled=1;try{const j=await api({a:'login',u:$('#u').value.trim(),p:$('#p').value});T=j.token;sessionStorage.t=T;$('#p').value='';show(1);render(await api({a:'state'}));loadHealth();loadProviders()}catch(x){$('#err').textContent=x.message}b.disabled=0}
 let P={gemini:true,groq:true};
-function renderProviders(j){P=j.providers||P;const c=j.configured||{};['gemini','groq'].forEach(k=>{const on=P[k]!==false,btn=$('#provider-'+k),status=$('#provider-'+k+'-status');btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=(k==='gemini'?'Gemini':'Groq')+' · '+(on?'ON':'OFF');status.textContent=(on?'Aktif':'Nonaktif')+' · '+(c[k]?'API key terpasang':'API key belum terpasang');status.style.color=on&&c[k]?'#9de8bd':'#ffd166';});$('#provider-updated').textContent='Status tersimpan · '+new Date(j.updatedAt||Date.now()).toLocaleTimeString('id-ID');}
+function renderProviders(j){P=j.providers||P;['gemini','groq'].forEach(k=>{const on=P[k]!==false,btn=$('#provider-'+k),status=$('#provider-'+k+'-status');btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));btn.textContent=(k==='gemini'?'Gemini':'Groq')+' · '+(on?'ON':'OFF');status.textContent=(on?'Aktif':'Nonaktif')+(k==='gemini'?' · Provider utama':' · Provider cadangan');status.style.color=on?'#9de8bd':'#ffd166';});$('#provider-updated').textContent='Status tersimpan · '+new Date(j.updatedAt||Date.now()).toLocaleTimeString('id-ID');}
 async function loadProviders(){try{renderProviders(await api({a:'providers'}));}catch(e){$('#provider-updated').textContent=e.message;}}
 async function toggleProvider(k){const next={gemini:P.gemini!==false,groq:P.groq!==false};next[k]=!next[k];if(!next.gemini&&!next.groq){toast('Minimal satu provider harus aktif.');return;}const btn=$('#provider-'+k);btn.disabled=true;try{renderProviders(await api({a:'providers',...next}));toast((k==='gemini'?'Gemini':'Groq')+(next[k]?' diaktifkan':' dinonaktifkan'));}catch(e){toast(e.message);}btn.disabled=false;}
 $('#provider-gemini').onclick=()=>toggleProvider('gemini');$('#provider-groq').onclick=()=>toggleProvider('groq');
@@ -127,5 +127,5 @@ async function loadHealth(){const a=$('#health-storage'),d=$('#health-device'),h
 $('#lg').onclick=login;$('#p').onkeydown=e=>{if(e.key==='Enter')login()};
 $('#out').onclick=()=>show(0);
 setInterval(()=>{if(!$('#dash').hidden){loadHealth();loadProviders()}},10000);
-if(T)api({a:'state'}).then(s=>{show(1);render(s);loadHealth()}).catch(()=>show(0));
+if(T)api({a:'state'}).then(s=>{show(1);render(s);loadHealth();loadProviders()}).catch(()=>show(0));
 </script></body></html>
