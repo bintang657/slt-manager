@@ -21,6 +21,27 @@ module.exports = async (req, res) => {
     const connected = await st.ping();
     return res.json({ health: { storage: connected ? 'connected' : 'disconnected', checkedAt: Date.now(), features: { notices: true, maintenance: true, deviceCommands: false, deviceHeartbeat: false, websiteHeartbeat: true } } });
   }
+  if (b.a === 'providers') {
+    if (!st.ok) return res.status(503).json({ error: 'Penyimpanan bersama belum terhubung' });
+    const U = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+    const T = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+    const key = 'slate:providers';
+    const command = async args => {
+      const r = await fetch(U, { method: 'POST', headers: { Authorization: 'Bearer ' + T, 'Content-Type': 'application/json' }, body: JSON.stringify(args), signal: AbortSignal.timeout(4000) });
+      const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || 'Storage error'); return j.result;
+    };
+    try {
+      const currentRaw = await command(['GET', key]);
+      const current = currentRaw ? JSON.parse(currentRaw) : { gemini: true, groq: true };
+      if (typeof b.gemini === 'boolean' || typeof b.groq === 'boolean') {
+        const next = { gemini: typeof b.gemini === 'boolean' ? b.gemini : current.gemini !== false, groq: typeof b.groq === 'boolean' ? b.groq : current.groq !== false };
+        if (!next.gemini && !next.groq) return res.status(400).json({ error: 'Minimal satu provider harus aktif.' });
+        await command(['SET', key, JSON.stringify(next)]);
+        return res.json({ providers: next, updatedAt: Date.now() });
+      }
+      return res.json({ providers: { gemini: current.gemini !== false, groq: current.groq !== false }, updatedAt: Date.now() });
+    } catch (e) { return res.status(503).json({ error: 'Gagal membaca atau menyimpan status provider.' }); }
+  }
   if (b.a === 'telemetry') {
     if (!st.ok) return res.status(503).json({ error: 'Penyimpanan belum terhubung' });
     const U = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
