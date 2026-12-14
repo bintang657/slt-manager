@@ -37,9 +37,9 @@ module.exports = async (req, res) => {
         const next = { gemini: typeof b.gemini === 'boolean' ? b.gemini : current.gemini !== false, groq: typeof b.groq === 'boolean' ? b.groq : current.groq !== false };
         if (!next.gemini && !next.groq) return res.status(400).json({ error: 'Minimal satu provider harus aktif.' });
         await command(['SET', key, JSON.stringify(next)]);
-        return res.json({ providers: next, configured: { gemini: !!process.env.GEMINI_API_KEY, groq: !!process.env.GROQ_API_KEY }, updatedAt: Date.now() });
+        return res.json({ providers: next, updatedAt: Date.now() });
       }
-      return res.json({ providers: { gemini: current.gemini !== false, groq: current.groq !== false }, configured: { gemini: !!process.env.GEMINI_API_KEY, groq: !!process.env.GROQ_API_KEY }, updatedAt: Date.now() });
+      return res.json({ providers: { gemini: current.gemini !== false, groq: current.groq !== false }, updatedAt: Date.now() });
     } catch (e) { return res.status(503).json({ error: 'Gagal membaca atau menyimpan status provider.' }); }
   }
   if (b.a === 'telemetry') {
