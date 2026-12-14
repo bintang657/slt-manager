@@ -76,14 +76,14 @@ body{overflow:auto;height:auto;min-height:100dvh}
 .brand-copy{min-width:0;flex:1}.brand-copy b{display:block}.brand-copy small{display:block;margin-top:4px;font:500 11px Onest,sans-serif;color:var(--mute);letter-spacing:0}
 @media(max-width:520px){.brand-copy small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.bg::before,.bg::after{animation:none!important}}
-</style></head><body><div class="bg"></div>
+.health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.health-item{min-width:0;padding:13px 14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.07)}.health-item small{display:block;color:var(--mute);font-size:11px;margin-bottom:6px}.health-item b{font-size:13px;font-weight:600}.health-note{margin-top:12px!important;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}@media(max-width:520px){.health-grid{grid-template-columns:1fr}}</style></head><body><div class="bg"></div>
 <section id="login"><div class="cbox"><div class="logo"><img src="assets/icon.png" alt=""></div>
 <h2>Slate Admin</h2><p class="s">Masuk untuk mengontrol aplikasi Slate</p>
 <input class="f" id="u" placeholder="Username" autocomplete="username" autocapitalize="none">
 <input class="f" id="p" type="password" placeholder="Password" autocomplete="current-password">
 <div class="err" id="err"></div><button class="btn p" id="lg" style="width:100%;justify-content:center">Masuk</button></div></section>
 <main class="wrap" id="dash" hidden>
-<div class="top"><div class="logo"><img src="assets/icon-192.png" alt=""></div><div class="brand-copy"><b>Slate Manager</b><small>APK Control Center · Pengelolaan aplikasi Slate</small></div><button class="btn" id="out">Keluar</button></div>
+<div class="top"><div class="logo"><img src="assets/icon-192.png" alt=""></div><div class="brand-copy"><b>Slate Manager</b><small>APK Control Center · Pengelolaan aplikasi Slate</small></div><button class="btn" id="out">Keluar</button></div>\n<div class="cbox"><h2>Status integrasi</h2><div class="health-grid"><div class="health-item"><small>Penyimpanan bersama</small><b id="health-storage" aria-live="polite">Memeriksa…</b></div><div class="health-item"><small>Notifikasi & maintenance</small><b id="health-controls">Terhubung ke API Manager</b></div><div class="health-item"><small>Kontrol perangkat langsung</small><b id="health-device">Belum terintegrasi</b></div><div class="health-item"><small>Heartbeat APK</small><b id="health-heartbeat">Belum tersedia</b></div></div><p class="s health-note">Panel ini saat ini mengelola pemberitahuan dan mode maintenance. Kontrol perangkat langsung serta status online APK memerlukan integrasi tambahan di aplikasi APK.</p></div>
 <div class="cbox"><h2>Kirim pemberitahuan</h2>
 <input class="f" id="nt" maxlength="80" placeholder="Judul"><textarea class="f" id="nb" rows="3" maxlength="500" placeholder="Isi pesan"></textarea>
 <div class="row" id="kd"><button class="chip on" data-k="info">Info</button><button class="chip" data-k="ok">Kabar baik</button><button class="chip" data-k="warn">Peringatan</button></div>
@@ -110,8 +110,8 @@ function render(s){const m=s.maint||{};M=m.mode||'off';pick('#md','m',M);$('#mm'
 $('#hl').onclick=async e=>{const b=e.target.closest('[data-d]');if(!b)return;try{render(await api({a:'del',id:b.dataset.d}));toast('Dihapus')}catch(x){toast(x.message)}};
 $('#snd').onclick=async()=>{const b=$('#snd');b.disabled=1;try{render(await api({a:'notice',title:$('#nt').value,body:$('#nb').value,kind:K}));$('#nt').value=$('#nb').value='';toast('Pemberitahuan terkirim')}catch(x){toast(x.message)}b.disabled=0};
 $('#sm').onclick=async()=>{const b=$('#sm');b.disabled=1;const at=$('#ma').value?new Date($('#ma').value).getTime():0;try{render(await api({a:'maint',mode:M,msg:$('#mm').value,at}));toast('Mode maintenance diperbarui')}catch(x){toast(x.message)}b.disabled=0};
-async function login(){$('#err').textContent='';const b=$('#lg');b.disabled=1;try{const j=await api({a:'login',u:$('#u').value.trim(),p:$('#p').value});T=j.token;sessionStorage.t=T;$('#p').value='';show(1);render(await api({a:'state'}))}catch(x){$('#err').textContent=x.message}b.disabled=0}
-$('#lg').onclick=login;$('#p').onkeydown=e=>{if(e.key==='Enter')login()};
+async function login(){$('#err').textContent='';const b=$('#lg');b.disabled=1;try{const j=await api({a:'login',u:$('#u').value.trim(),p:$('#p').value});T=j.token;sessionStorage.t=T;$('#p').value='';show(1);render(await api({a:'state'}));loadHealth()}catch(x){$('#err').textContent=x.message}b.disabled=0}
+async function loadHealth(){const a=$('#health-storage'),d=$('#health-device'),h=$('#health-heartbeat');if(!a)return;try{const j=await api({a:'health'}),v=j.health||{};a.textContent=v.storage==='connected'?'Terhubung':'Terputus';a.style.color=v.storage==='connected'?'#9de8bd':'#ffb4ad';d.textContent=v.features&&v.features.deviceCommands?'Aktif':'Belum terintegrasi';h.textContent=v.features&&v.features.deviceHeartbeat?'Aktif':'Belum tersedia';}catch(e){a.textContent='Tidak dapat diperiksa';a.style.color='#ffb4ad';}}\n$('#lg').onclick=login;$('#p').onkeydown=e=>{if(e.key==='Enter')login()};
 $('#out').onclick=()=>show(0);
-if(T)api({a:'state'}).then(s=>{show(1);render(s)}).catch(()=>show(0));
+if(T)api({a:'state'}).then(s=>{show(1);render(s);loadHealth()}).catch(()=>show(0));
 </script></body></html>
